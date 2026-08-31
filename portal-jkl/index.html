@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Digitalisasi Pengajuan Kredit — PT. JKL</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f5f5f5;
+      color: #333333;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: #003366;
+      color: #ffffff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header .brand b {
+      font-size: 18px;
+      display: block;
+    }
+
+    header .brand span {
+      font-size: 11px;
+      color: #cccccc;
+    }
+
+    nav {
+      display: flex;
+      gap: 5px;
+    }
+
+    nav button {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    nav button.active {
+      background-color: #ffffff;
+      color: #003366;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 15px 50px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      margin: 0 0 5px;
+      color: #003366;
+    }
+
+    .page-sub {
+      color: #666666;
+      margin: 0 0 20px;
+      font-size: 13px;
+    }
+
+    .grid {
+      display: flex;
+      gap: 20px;
+    }
+
+    .grid>div {
+      flex: 1;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        flex-direction: column;
+      }
+    }
+
+    .container {
+      background-color: #ffffff;
+      border: 1px solid #cccccc;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      font-weight: bold;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #003366;
+      margin: 0 0 15px;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 5px;
+    }
+
+    fieldset {
+      border: 1px solid #dddddd;
+      margin-bottom: 15px;
+      padding: 10px 15px;
+    }
+
+    fieldset legend {
+      font-weight: bold;
+      padding: 0 5px;
+      color: #003366;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 10px;
+    }
+
+    .form-row>div {
+      flex: 1;
+    }
+
+    @media (max-width: 480px) {
+      .form-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #cccccc;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #003366;
+    }
+
+    .btn {
+      border: none;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #003366;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      border: 1px solid #cccccc;
+      color: #333333;
+    }
+
+    .btn-approve {
+      background-color: #28a745;
+      color: #ffffff;
+    }
+
+    .btn-reject {
+      background-color: #dc3545;
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    .error {
+      color: #dc3545;
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .list-item {
+      border: 1px solid #cccccc;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      background-color: #ffffff;
+    }
+
+    .list-item .row1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .list-item .name {
+      font-weight: bold;
+      font-size: 14px;
+      color: #003366;
+    }
+
+    .list-item .meta {
+      font-size: 12px;
+      color: #666666;
+      margin-top: 2px;
+    }
+
+    .list-item .id {
+      font-family: monospace;
+      font-size: 11px;
+      color: #888888;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .badge-submitted {
+      background-color: #ffeeba;
+      color: #856404;
+    }
+
+    .badge-approved {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .badge-rejected {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .badge-printed {
+      background-color: #e2e3e5;
+      color: #383d41;
+    }
+
+    .badge-signed {
+      background-color: #cce5ff;
+      color: #004085;
+    }
+
+    .badge-disbursed {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .doc-chips {
+      margin-top: 8px;
+    }
+
+    .doc-chip {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 6px;
+      border: 1px solid #cccccc;
+      margin-right: 5px;
+      margin-top: 3px;
+    }
+
+    .badge-doc-ok {
+      background-color: #d4edda;
+      color: #155724;
+      border-color: #c3e6cb;
+    }
+
+    .badge-doc-missing {
+      background-color: #f8d7da;
+      color: #721c24;
+      border-color: #f5c6cb;
+    }
+
+    .detail-list {
+      margin: 10px 0;
+      font-size: 12px;
+    }
+
+    .detail-list div {
+      margin-bottom: 4px;
+    }
+
+    .detail-list span {
+      font-weight: bold;
+      color: #666666;
+      display: inline-block;
+      width: 130px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 5px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .empty,
+    .loading {
+      color: #666666;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #333333;
+      color: #ffffff;
+      padding: 8px 16px;
+      font-size: 13px;
+      display: none;
+      z-index: 50;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .stepline {
+      display: flex;
+      gap: 5px;
+      margin: 10px 0;
+    }
+
+    .stepline i {
+      flex: 1;
+      height: 4px;
+      background-color: #dddddd;
+    }
+
+    .stepline i.done {
+      background-color: #28a745;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat-row>div {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid #cccccc;
+      padding: 15px;
+    }
+
+    .stat-row b {
+      font-size: 20px;
+      display: block;
+      color: #003366;
+    }
+
+    .stat-row span {
+      font-size: 12px;
+      color: #666666;
+    }
+
+    @media (max-width: 600px) {
+      .stat-row {
+        flex-direction: column;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    table th,
+    table td {
+      border: 1px solid #dddddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    table th {
+      background-color: #f2f2f2;
+      color: #003366;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      z-index: 100;
+    }
+
+    .modal {
+      position: relative;
+      background-color: #ffffff;
+      border: 1px solid #999999;
+      max-width: 500px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal h3 {
+      margin: 0 0 5px;
+      color: #003366;
+    }
+
+    .modal .modal-sub {
+      font-size: 11px;
+      color: #666666;
+      margin-bottom: 15px;
+    }
+
+    .contract-preview {
+      white-space: pre-wrap;
+      font-family: monospace;
+      font-size: 12px;
+      background-color: #f9f9f9;
+      border: 1px solid #cccccc;
+      padding: 10px;
+      max-height: 250px;
+      overflow: auto;
+      margin-bottom: 15px;
+    }
+
+    canvas#sigPad {
+      border: 1px dashed #999999;
+      background-color: #f9f9f9;
+      width: 100%;
+      height: 150px;
+      margin-bottom: 15px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 5px;
+      justify-content: flex-end;
+    }
+
+    .close-x {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      color: #999999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <b>PT. JKL — Portal Digitalisasi Pengajuan</b>
+      <span>Menunjang seluruh proses: dokumen, submit, approval, kontrak, TTD digital, pencairan</span>
+    </div>
+    <nav id="roleNav">
+      <button data-role="marketing" class="active">Marketing</button>
+      <button data-role="atasan">Atasan Marketing</button>
+      <button data-role="backoffice">Admin Backoffice</button>
+      <button data-role="dashboard">Ringkasan</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <div class="loading">Memuat data…</div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STATUS_LABEL = {
+      submitted: ['Menunggu approval', 'badge-submitted'],
+      approved: ['Disetujui', 'badge-approved'],
+      rejected: ['Ditolak', 'badge-rejected'],
+      printed: ['Kontrak digenerate', 'badge-printed'],
+      signed: ['TTD digital lengkap', 'badge-signed'],
+      disbursed: ['Dana dicairkan', 'badge-disbursed']
+    };
+    const DOC_FIELDS = [
+      { key: 'ktp', label: 'KTP' },
+      { key: 'kk', label: 'Kartu Keluarga' },
+      { key: 'spk', label: 'SPK' },
+      { key: 'buktiBayar', label: 'Bukti Bayar Tanda Jadi' }
+    ];
+    const DOC_STEPS = ['printed', 'signed', 'disbursed'];
+
+    let currentRole = 'marketing';
+    let pengajuanCache = [];
+    let activeModal = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function fmtRupiah(n) {
+      if (!n && n !== 0) return '-';
+      return 'Rp ' + Number(n).toLocaleString('id-ID');
+    }
+
+    function genId() {
+      const timePart = Date.now().toString(36).toUpperCase();
+      const randPart = Math.random().toString(36).slice(2, 5).toUpperCase();
+      return `PJ-${timePart}-${randPart}`;
+    }
+
+    function escapeHtml(str) {
+      if (str === undefined || str === null) return '';
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      };
+      return String(str).replace(/[&<>"']/g, c => map[c]);
+    }
+
+    function loadAll() {
+      const data = localStorage.getItem('pengajuan');
+      pengajuanCache = data ? JSON.parse(data) : [];
+    }
+
+    function savePengajuan(p) {
+      const index = pengajuanCache.findIndex(x => x.id === p.id);
+      if (index >= 0) {
+        pengajuanCache[index] = p;
+      } else {
+        pengajuanCache.push(p);
+      }
+      localStorage.setItem('pengajuan', JSON.stringify(pengajuanCache));
+    }
+
+    function switchRole(role) {
+      currentRole = role;
+      const buttons = document.querySelectorAll('#roleNav button');
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.role === role);
+      });
+      render();
+    }
+
+    document.getElementById('roleNav').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      switchRole(btn.dataset.role);
+    });
+
+    function render() {
+      const app = document.getElementById('app');
+      if (currentRole === 'marketing') {
+        app.innerHTML = renderMarketing();
+        bindMarketingForm();
+      } else if (currentRole === 'atasan') {
+        app.innerHTML = renderAtasan();
+        bindAtasanActions();
+      } else if (currentRole === 'backoffice') {
+        app.innerHTML = renderBackoffice();
+        bindBackofficeActions();
+      } else {
+        app.innerHTML = renderDashboard();
+      }
+    }
+
+    function docChip(p, field) {
+      const d = p.documents && p.documents[field.key];
+      const ok = !!d;
+      return `<span class="doc-chip ${ok ? 'badge-doc-ok' : 'badge-doc-missing'}">${ok ? '✓' : '—'} ${field.label}</span>`;
+    }
+
+    function renderMarketing() {
+      const mine = pengajuanCache;
+      const listHtml = mine.length ? mine.map(p => `
+    <div class="list-item">
+      <div class="row1">
+        <div>
+          <div class="name">${escapeHtml(p.konsumen.nama)}</div>
+          <div class="meta">${escapeHtml(p.kendaraan.merk)} ${escapeHtml(p.kendaraan.model)} · ${fmtRupiah(p.kendaraan.harga)}</div>
+          <div class="id">${p.id}</div>
+      <div>
+        <strong>${escapeHtml(p.konsumen.nama)}</strong><br>
+        ${escapeHtml(p.kendaraan.merk)} ${escapeHtml(p.kendaraan.model)} · ${fmtRupiah(p.kendaraan.harga)}
+      </div>
+      <span class="badge ${STATUS_LABEL[p.docStatus || p.status][1]}">${STATUS_LABEL[p.docStatus || p.status][0]}</span>
+      <div class="doc-chips">${DOC_FIELDS.map(f => docChip(p, f)).join('')}</div>
+    </div>
+  `).join('') : `<div class="empty">Belum ada pengajuan yang dikirim.</div>`;
+
+      return `
+  <h1 class="page-title">Input pengajuan &amp; dokumen digital</h1>
+  <p class="page-sub">Isi data konsumen, kendaraan, pinjaman, dan unggah dokumen pendukung langsung di sini.</p>
+  <div class="grid">
+    <div class="container">
+      <div class="section-label">Form pengajuan baru</div>
+      <form id="pengajuanForm">
+        <fieldset>
+          <legend>Data konsumen</legend>
+          <div class="form-row">
+            <div><label>Nama lengkap</label><input name="k_nama" required></div>
+            <div><label>NIK</label><input name="k_nik" required maxlength="16" pattern="[0-9]{16}" title="16 digit angka"></div>
+          </div>
+          <div class="form-row">
+            <div><label>Tanggal lahir</label><input type="date" name="k_tgl" required></div>
+            <div><label>Status perkawinan</label>
+              <select name="k_status"><option>Belum Menikah</option><option>Menikah</option><option>Cerai</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div><label>Data pasangan (jika menikah)</label><input name="k_pasangan" placeholder="Nama pasangan — opsional"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Data kendaraan</legend>
+          <div class="form-row">
+            <div><label>Dealer</label><input name="v_dealer" required></div>
+            <div><label>Merk kendaraan</label><input name="v_merk" required></div>
+          </div>
+          <div class="form-row">
+            <div><label>Model</label><input name="v_model" required></div>
+            <div><label>Tipe</label><input name="v_tipe" required></div>
+          </div>
+          <div class="form-row">
+            <div><label>Warna</label><input name="v_warna" required></div>
+            <div><label>Harga kendaraan (Rp)</label><input type="number" name="v_harga" required min="0"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Data pinjaman</legend>
+          <div class="form-row">
+            <div><label>Asuransi</label><select name="p_asuransi"><option>All Risk</option><option>TLO</option><option>Tanpa Asuransi</option></select></div>
+            <div><label>Down payment (Rp)</label><input type="number" name="p_dp" required min="0"></div>
+          </div>
+          <div class="form-row">
+            <div><label>Lama kredit (bulan)</label><input type="number" name="p_lama" required min="1" max="60"></div>
+            <div><label>Angsuran / bulan (Rp)</label><input type="number" name="p_angsuran" required min="0"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dokumen pendukung</legend>
+          <div class="form-row">
+            <div><label>KTP</label><input type="file" name="doc_ktp" accept="image/*,.pdf" required></div>
+            <div><label>Kartu Keluarga</label><input type="file" name="doc_kk" accept="image/*,.pdf" required></div>
+          </div>
+          <div class="form-row">
+            <div><label>SPK</label><input type="file" name="doc_spk" accept="image/*,.pdf" required></div>
+            <div><label>Bukti Bayar Tanda Jadi</label><input type="file" name="doc_buktiBayar" accept="image/*,.pdf" required></div>
+          </div>
+        </fieldset>
+        <div class="error" id="formError">Lengkapi semua kolom &amp; dokumen wajib sebelum mengirim.</div>
+        <button type="submit" class="btn btn-primary">Kirim pengajuan ke atasan</button>
+      </form>
+    </div>
+    <div class="container">
+      <div class="section-label">Riwayat pengajuan (${mine.length})</div>
+      ${listHtml}
+    </div>
+  </div>`;
+    }
+
+    function readFileAsDoc(file) {
+      return new Promise((resolve) => {
+        if (!file) { resolve(null); return; }
+        const meta = { name: file.name, type: file.type, size: file.size, uploadedAt: Date.now(), dataUrl: null };
+        if (file.type.startsWith('image/') && file.size < 900000) {
+          const reader = new FileReader();
+          reader.onload = () => { meta.dataUrl = reader.result; resolve(meta); };
+          reader.onerror = () => resolve(meta);
+          reader.readAsDataURL(file);
+        } else {
+          resolve(meta);
+        }
+      });
+    }
+
+    function bindMarketingForm() {
+      const form = document.getElementById('pengajuanForm');
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('formError');
+
+        if (!form.checkValidity()) {
+          err.style.display = 'block';
+          form.reportValidity();
+          return;
+        }
+        err.style.display = 'none';
+
+        const fd = new FormData(form);
+        const [ktp, kk, spk, buktiBayar] = await Promise.all([
+          readFileAsDoc(fd.get('doc_ktp')),
+          readFileAsDoc(fd.get('doc_kk')),
+          readFileAsDoc(fd.get('doc_spk')),
+          readFileAsDoc(fd.get('doc_buktiBayar')),
+        ]);
+
+        const p = {
+          id: genId(),
+          createdAt: Date.now(),
+          status: 'submitted',
+          docStatus: null,
+          konsumen: {
+            nama: fd.get('k_nama'),
+            nik: fd.get('k_nik'),
+            tglLahir: fd.get('k_tgl'),
+            statusKawin: fd.get('k_status'),
+            pasangan: fd.get('k_pasangan') || '-'
+          },
+          kendaraan: {
+            dealer: fd.get('v_dealer'),
+            merk: fd.get('v_merk'),
+            model: fd.get('v_model'),
+            tipe: fd.get('v_tipe'),
+            warna: fd.get('v_warna'),
+            harga: Number(fd.get('v_harga'))
+          },
+          pinjaman: {
+            asuransi: fd.get('p_asuransi'),
+            dp: Number(fd.get('p_dp')),
+            lamaBulan: Number(fd.get('p_lama')),
+            angsuranBulan: Number(fd.get('p_angsuran'))
+          },
+          documents: { ktp, kk, spk, buktiBayar },
+          approvalNote: '',
+          approvedAt: null,
+          contractText: null,
+          contractGeneratedAt: null,
+          signature: null,
+          disbursedAt: null
+        };
+
+        try {
+          savePengajuan(p);
+          loadAll();
+          render();
+          showToast('Pengajuan ' + p.id + ' terkirim beserta dokumen ke atasan marketing');
+        } catch (err2) {
+          showToast('Gagal menyimpan pengajuan — coba lagi');
+        }
+      });
+    }
+
+    function renderAtasan() {
+      const pending = pengajuanCache.filter(p => p.status === 'submitted');
+      const decided = pengajuanCache.filter(p => p.status !== 'submitted');
+      const pendingHtml = pending.length ? pending.map(p => renderAtasanCard(p)).join('') : `<div class="empty">Tidak ada pengajuan yang menunggu approval.</div>`;
+      const decidedHtml = decided.length ? decided.map(p => `
+    <div class="list-item">
+      <div class="row1">
+        <div>
+          <div class="name">${escapeHtml(p.konsumen.nama)}</div>
+          <div class="meta">${escapeHtml(p.kendaraan.merk)} ${escapeHtml(p.kendaraan.model)}</div>
+        </div>
+        <span class="badge ${STATUS_LABEL[p.status][1]}">${STATUS_LABEL[p.status][0]}</span>
+      </div>
+    </div>`).join('') : `<div class="empty">Belum ada riwayat keputusan.</div>`;
+
+      return `
+  <h1 class="page-title">Approval pengajuan</h1>
+  <p class="page-sub">Cek kelengkapan dokumen digital lalu setujui atau tolak.</p>
+  <div class="grid">
+    <div class="container">
+      <div class="section-label">Menunggu approval (${pending.length})</div>
+      ${pendingHtml}
+    </div>
+    <div class="container">
+      <div class="section-label">Riwayat keputusan</div>
+      ${decidedHtml}
+    </div>
+  </div>`;
+    }
+
+    function renderAtasanCard(p) {
+      const missingDocs = DOC_FIELDS.filter(f => !(p.documents && p.documents[f.key]));
+      return `
+  <div class="list-item" data-id="${p.id}">
+    <div class="row1">
+      <div>
+        <div class="name">${escapeHtml(p.konsumen.nama)}</div>
+        <div class="meta">NIK ${escapeHtml(p.konsumen.nik)} · ${escapeHtml(p.konsumen.statusKawin)}</div>
+        <div class="id">${p.id}</div>
+      </div>
+      <span class="badge ${STATUS_LABEL[p.status][1]}">${STATUS_LABEL[p.status][0]}</span>
+    </div>
+    <div class="doc-chips">${DOC_FIELDS.map(f => docChip(p, f)).join('')}</div>
+    <div class="detail-list">
+      <div><span>Kendaraan</span>${escapeHtml(p.kendaraan.merk)} ${escapeHtml(p.kendaraan.model)} (${escapeHtml(p.kendaraan.warna)})</div>
+      <div><span>Dealer</span>${escapeHtml(p.kendaraan.dealer)}</div>
+      <div><span>Harga kendaraan</span>${fmtRupiah(p.kendaraan.harga)}</div>
+      <div><span>Down payment</span>${fmtRupiah(p.pinjaman.dp)}</div>
+      <div><span>Lama kredit</span>${p.pinjaman.lamaBulan} bulan</div>
+      <div><span>Angsuran / bulan</span>${fmtRupiah(p.pinjaman.angsuranBulan)}</div>
+      <div><span>Asuransi</span>${escapeHtml(p.pinjaman.asuransi)}</div>
+    </div>
+    <div class="note-box"><textarea placeholder="Catatan approval (opsional)" class="approvalNote"></textarea></div>
+    ${missingDocs.length ? `<div class="file-hint" style="color: #a23b2e">Dokumen belum lengkap: ${missingDocs.map(d => d.label).join(', ')}</div>` : ''}
+    <div class="actions">
+      <button class="btn btn-approve btn-sm" data-action="approve" data-id="${p.id}">Setujui</button>
+      <button class="btn btn-reject btn-sm" data-action="reject" data-id="${p.id}">Tolak</button>
+    </div>
+  </div>`;
+    }
+
+    function bindAtasanActions() {
+      const buttons = document.querySelectorAll('#app button[data-action]');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          const action = btn.dataset.action;
+          const card = btn.closest('.list-item');
+          const note = card.querySelector('.approvalNote')?.value || '';
+          const p = pengajuanCache.find(x => x.id === id);
+          if (!p) return;
+
+          p.status = action === 'approve' ? 'approved' : 'rejected';
+          p.approvalNote = note;
+          p.approvedAt = Date.now();
+
+          try {
+            savePengajuan(p);
+            loadAll();
+            render();
+            showToast('Pengajuan ' + id + (action === 'approve' ? ' disetujui' : ' ditolak'));
+          } catch (e) {
+            showToast('Gagal menyimpan keputusan — coba lagi');
+          }
+        });
+      });
+    }
+
+    function docProgress(status) {
+      return DOC_STEPS.indexOf(status);
+    }
+
+    function generateContractText(p) {
+      const today = new Date().toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      return `DOKUMEN KONTRAK KREDIT KENDARAAN BERMOTOR
+PT. JKL — Digenerate otomatis dari sistem, ${today}
+No. Pengajuan: ${p.id}
+
+PIHAK KONSUMEN
+Nama          : ${p.konsumen.nama}
+NIK           : ${p.konsumen.nik}
+Tgl. Lahir    : ${p.konsumen.tglLahir}
+Status Kawin  : ${p.konsumen.statusKawin}
+
+OBJEK KENDARAAN
+Dealer        : ${p.kendaraan.dealer}
+Merk / Model  : ${p.kendaraan.merk} ${p.kendaraan.model} (${p.kendaraan.tipe}, ${p.kendaraan.warna})
+Harga         : ${fmtRupiah(p.kendaraan.harga)}
+
+SKEMA PEMBIAYAAN
+Asuransi      : ${p.pinjaman.asuransi}
+Down Payment  : ${fmtRupiah(p.pinjaman.dp)}
+Lama Kredit   : ${p.pinjaman.lamaBulan} bulan
+Angsuran/Bulan: ${fmtRupiah(p.pinjaman.angsuranBulan)}
+
+Disetujui oleh Atasan Marketing pada ${new Date(p.approvedAt).toLocaleDateString('id-ID')}.
+Catatan approval: ${p.approvalNote || '-'}
+
+Dokumen ini menggantikan pencetakan manual Dokumen Kontrak & PO oleh Admin Backoffice.`;
+    }
+
+    function openModal(html) {
+      const overlay = document.createElement('div');
+      overlay.className = 'modal-overlay';
+      overlay.innerHTML = `<div class="modal">${html}</div>`;
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          closeModal();
+        }
+      });
+
+      document.body.appendChild(overlay);
+      activeModal = overlay;
+      return overlay;
+    }
+
+    function closeModal() {
+      if (activeModal) {
+        activeModal.remove();
+        activeModal = null;
+      }
+    }
+
+    function downloadTextFile(filename, text) {
+      const blob = new Blob([text], {
+        type: 'text/plain'
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function bindBackofficeActions() {
+      const buttons = document.querySelectorAll('#app button[data-action]');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          const action = btn.dataset.action;
+          const p = pengajuanCache.find(x => x.id === id);
+          if (!p) return;
+
+          if (action === 'generate') {
+            p.contractText = generateContractText(p);
+            p.contractGeneratedAt = Date.now();
+            p.docStatus = 'printed';
+            savePengajuan(p);
+            loadAll();
+            render();
+            showToast('Dokumen kontrak & PO ' + id + ' berhasil digenerate');
+            return;
+          }
+
+          if (action === 'viewContract') {
+            const overlay = openModal(`
+          <button class="close-x" id="mClose">✕</button>
+          <h3>Dokumen kontrak &amp; PO</h3>
+          <p class="modal-sub">${p.id} — digenerate otomatis dari data pengajuan</p>
+          <div class="contract-preview">${escapeHtml(p.contractText || generateContractText(p))}</div>
+          <div class="modal-actions">
+            <button class="btn btn-outline btn-sm" id="mDownload">Unduh .txt</button>
+            <button class="btn btn-primary btn-sm" id="mDone">Tutup</button>
+          </div>
+        `);
+            overlay.querySelector('#mClose').onclick = closeModal;
+            overlay.querySelector('#mDone').onclick = closeModal;
+            overlay.querySelector('#mDownload').onclick = () => {
+              downloadTextFile(p.id + '_kontrak.txt', p.contractText || generateContractText(p));
+            };
+            return;
+          }
+
+          if (action === 'sign') {
+            const overlay = openModal(`
+          <button class="close-x" id="mClose">✕</button>
+          <h3>Tanda tangan digital</h3>
+          <p class="modal-sub">Gambar tanda tangan konsumen/dealer di area di bawah — menggantikan TTD fisik &amp; fotokopi.</p>
+          <canvas id="sigPad" width="500" height="160"></canvas>
+          <div class="modal-actions">
+            <button class="btn btn-outline btn-sm" id="mClear">Bersihkan</button>
+            <button class="btn btn-primary btn-sm" id="mSave">Simpan tanda tangan</button>
+          </div>
+        `);
+
+            overlay.querySelector('#mClose').onclick = closeModal;
+            const canvas = overlay.querySelector('#sigPad');
+            const ctx = canvas.getContext('2d');
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#132A46';
+
+            let drawing = false;
+            let last = null;
+
+            function pos(e) {
+              const r = canvas.getBoundingClientRect();
+              const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+              const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+              return {
+                x: (clientX - r.left) * canvas.width / r.width,
+                y: (clientY - r.top) * canvas.height / r.height
+              };
+            }
+
+            function start(e) {
+              drawing = true;
+              last = pos(e);
+              e.preventDefault();
+            }
+
+            function move(e) {
+              if (!drawing) return;
+              const p2 = pos(e);
+              ctx.beginPath();
+              ctx.moveTo(last.x, last.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+              last = p2;
+              e.preventDefault();
+            }
+
+            function end() {
+              drawing = false;
+            }
+
+            canvas.addEventListener('mousedown', start);
+            canvas.addEventListener('mousemove', move);
+            window.addEventListener('mouseup', end);
+
+            canvas.addEventListener('touchstart', start);
+            canvas.addEventListener('touchmove', move);
+            canvas.addEventListener('touchend', end);
+
+            overlay.querySelector('#mClear').onclick = () => {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+            };
+
+            overlay.querySelector('#mSave').onclick = async () => {
+              p.signature = canvas.toDataURL('image/png');
+              p.docStatus = 'signed';
+              savePengajuan(p);
+              loadAll();
+              render();
+              closeModal();
+              showToast('Tanda tangan digital tersimpan untuk ' + id);
+            };
+            return;
+          }
+
+          if (action === 'viewSig') {
+            openModal(`
+          <button class="close-x" id="mClose">✕</button>
+          <h3>Tanda tangan tersimpan</h3>
+          <p class="modal-sub">${p.id}</p>
+          <img src="${p.signature}" style="width: 100%; border: 1px solid var(--border-color); border-radius: 8px; background: #fcfbf7;">
+          <div class="modal-actions"><button class="btn btn-primary btn-sm" id="mDone">Tutup</button></div>
+        `);
+            document.getElementById('mClose').onclick = closeModal;
+            document.getElementById('mDone').onclick = closeModal;
+            return;
+          }
+
+          if (action === 'disburse') {
+            p.docStatus = 'disbursed';
+            p.disbursedAt = Date.now();
+            savePengajuan(p);
+            loadAll();
+            render();
+            showToast('Dana untuk pengajuan ' + id + ' dicairkan');
+            return;
+          }
+        });
+      });
+    }
+
+    function renderBackoffice() {
+      const approved = pengajuanCache.filter(p => p.status === 'approved');
+      if (!approved.length) {
+        return `
+    <h1 class="page-title">Kontrak, tanda tangan digital &amp; pencairan</h1>
+    <p class="page-sub">Pengajuan yang sudah disetujui akan muncul di sini.</p>
+    <div class="container"><div class="empty">Belum ada pengajuan yang disetujui.</div></div>`;
+      }
+
+      const cards = approved.map(p => {
+        const stage = docProgress(p.docStatus);
+        return `
+    <div class="list-item" data-id="${p.id}">
+      <div class="row1">
+        <div>
+          <div class="name">${escapeHtml(p.konsumen.nama)}</div>
+          <div class="meta">${escapeHtml(p.kendaraan.merk)} ${escapeHtml(p.kendaraan.model)} · Disetujui ${new Date(p.approvedAt).toLocaleDateString('id-ID')}</div>
+          <div class="id">${p.id}</div>
+        </div>
+        <span class="badge ${p.docStatus ? STATUS_LABEL[p.docStatus][1] : 'badge-approved'}">${p.docStatus ? STATUS_LABEL[p.docStatus][0] : 'Siap diproses'}</span>
+      </div>
+      <div class="stepline">
+        <i class="${stage >= 0 ? 'done' : ''}"></i>
+        <i class="${stage >= 1 ? 'done' : ''}"></i>
+        <i class="${stage >= 2 ? 'done' : ''}"></i>
+      </div>
+      <div class="actions">
+        ${!p.docStatus ? `<button class="btn btn-outline btn-sm" data-action="generate" data-id="${p.id}">Generate dokumen kontrak &amp; PO</button>` : ''}
+        ${p.docStatus === 'printed' ? `<button class="btn btn-outline btn-sm" data-action="viewContract" data-id="${p.id}">Lihat kontrak</button><button class="btn btn-outline btn-sm" data-action="sign" data-id="${p.id}">Minta tanda tangan digital</button>` : ''}
+        ${p.docStatus === 'signed' ? `<button class="btn btn-outline btn-sm" data-action="viewSig" data-id="${p.id}">Lihat TTD</button><button class="btn btn-primary btn-sm" data-action="disburse" data-id="${p.id}">Cairkan dana</button>` : ''}
+        ${p.docStatus === 'disbursed' ? `<span class="meta">Selesai — dana dicairkan ${new Date(p.disbursedAt).toLocaleDateString('id-ID')}.</span>` : ''}
+      </div>
+    </div>`;
+      }).join('');
+
+      return `
+  <h1 class="page-title">Kontrak, TTD digital &amp; pencairan</h1>
+  <p class="page-sub">Dokumen kontrak/PO digenerate otomatis, tanda tangan secara digital, dan pencairan dana.</p>
+  <div class="container">${cards}</div>`;
+    }
+
+    function renderDashboard() {
+      const total = pengajuanCache.length;
+      const menunggu = pengajuanCache.filter(p => p.status === 'submitted').length;
+      const disetujui = pengajuanCache.filter(p => p.status === 'approved').length;
+      const cair = pengajuanCache.filter(p => p.docStatus === 'disbursed').length;
+
+      const rows = pengajuanCache.map(p => `
+    <tr>
+      <td class="id">${p.id}</td>
+      <td>${escapeHtml(p.konsumen.nama)}</td>
+      <td>${escapeHtml(p.kendaraan.merk)} ${escapeHtml(p.kendaraan.model)}</td>
+      <td><span class="badge ${STATUS_LABEL[p.docStatus || p.status][1]}">${STATUS_LABEL[p.docStatus || p.status][0]}</span></td>
+      <td>${new Date(p.createdAt).toLocaleDateString('id-ID')}</td>
+    </tr>`).join('');
+
+      return `
+  <h1 class="page-title">Ringkasan pipeline pengajuan</h1>
+  <p class="page-sub">Seluruh status pengajuan kredit dari input hingga pencairan.</p>
+  <div class="stat-row">
+    <div><b>${total}</b><span>Total pengajuan</span></div>
+    <div><b>${menunggu}</b><span>Menunggu approval</span></div>
+    <div><b>${disetujui}</b><span>Disetujui, proses dokumen</span></div>
+    <div><b>${cair}</b><span>Dana sudah cair</span></div>
+  </div>
+  <div class="container">
+    ${total ? `<table><thead><tr><th>No. Pengajuan</th><th>Konsumen</th><th>Kendaraan</th><th>Status</th><th>Tanggal masuk</th></tr></thead><tbody>${rows}</tbody></table>` : `<div class="empty">Belum ada data pengajuan.</div>`}
+  </div>`;
+    }
+
+    (async function init() { loadAll(); render(); })();
+  </script>
+</body>
+
+</html>
